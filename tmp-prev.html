@@ -92,7 +92,7 @@ h1{line-height:1.02!important}h2{line-height:1.06!important}
 .f3tag em{font-style:normal;color:#9b958a;font-size:11px;margin-top:6px}.f3tag i{font-style:normal;font:500 24px Fraunces,Georgia,serif;color:#f3d58e}
 .f3hint{position:absolute;right:14px;bottom:12px;font-size:11px;color:#9b958a;letter-spacing:.08em}
 .f3ui{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px 0 4px}.f3ui button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.12);background-size:cover;cursor:pointer;transition:transform .25s,border-color .25s}.f3ui button:hover{transform:translateY(-3px)}.f3ui button.on{border-color:#d9b46a;box-shadow:0 0 0 3px rgba(217,180,106,.25)}
-@media(max-width:600px){.f3tag{min-width:0;padding:10px 12px}.f3tag b{font-size:15px}.f3tag i{font-size:20px}}
+.f3 .cap{position:static!important;inset:auto!important;transform:none!important;margin:6px 0 0;padding:0 6px 4px;text-align:center;background:none!important;border:0!important;color:#9b958a;font-size:13px}@media(max-width:600px){.f3tag{min-width:0;padding:10px 12px}.f3tag b{font-size:15px}.f3tag i{font-size:20px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="mF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".4" stop-color="#ffd84a"/><stop offset=".75" stop-color="#f2b01e"/><stop offset="1" stop-color="#c98a0c"/></linearGradient><symbol id="mM" viewBox="0 0 100 100"><g transform="translate(1.6,1.6)" opacity=".55"><path transform="translate(16.886,75.709) scale(0.06986,-0.06986)" d="M411 -14 131 628 84 102Q80 62 107.0 37.0Q134 12 173 10V0H-27V10Q11 12 37.0 38.0Q63 64 67 103L117 656Q98 695 69.5 717.5Q41 740 -4 740V750H236L480 185L724 750H911V740Q879 740 857.0 721.0Q835 702 837 669L888 77Q893 43 920.5 26.0Q948 9 975 9V0H665V9Q682 9 700.0 17.0Q718 25 729.5 40.0Q741 55 738 75L689 627Z" fill="#6b4608"/></g><path transform="translate(16.886,75.709) scale(0.06986,-0.06986)" d="M411 -14 131 628 84 102Q80 62 107.0 37.0Q134 12 173 10V0H-27V10Q11 12 37.0 38.0Q63 64 67 103L117 656Q98 695 69.5 717.5Q41 740 -4 740V750H236L480 185L724 750H911V740Q879 740 857.0 721.0Q835 702 837 669L888 77Q893 43 920.5 26.0Q948 9 975 9V0H665V9Q682 9 700.0 17.0Q718 25 729.5 40.0Q741 55 738 75L689 627Z" fill="url(#mF)"/></symbol></defs></svg>
 <header id="hd"><div class="w"><a class="brand" href="https://marmo3d.vercel.app/assinar"><span class="ic"><svg width="26" height="26"><use href="#mM"/></svg></span><b>Marmo<span class="g">3D</span></b></a>
@@ -227,13 +227,13 @@ function tex(s){var S=1024,c=document.createElement('canvas');c.width=c.height=S
 var W=box.clientWidth,H=box.clientHeight;
 var rd;try{rd=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
 rd.setPixelRatio(Math.min(devicePixelRatio,1.75));rd.setSize(W,H);rd.outputEncoding=T.sRGBEncoding;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.05;rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;box.appendChild(rd.domElement);
-var sc=new T.Scene(),cam=new T.PerspectiveCamera(32,W/H,.1,50);cam.position.set(5.4,3.9,6.2);cam.lookAt(0,.55,0);
+var sc=new T.Scene(),cam=new T.PerspectiveCamera(32,W/H,.1,50);cam.position.set(4.1,3.1,4.7);cam.lookAt(-.05,.62,0);
 sc.add(new T.HemisphereLight(0xfff3df,0x1b1610,.75));
 var key=new T.DirectionalLight(0xfff1dc,1.25);key.position.set(3.5,7,4.5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;var sc2=key.shadow.camera;sc2.left=-4;sc2.right=4;sc2.top=4;sc2.bottom=-4;sc.add(key);
 var rim=new T.DirectionalLight(0xe2b45a,.9);rim.position.set(-5,2.5,-4);sc.add(rim);
 var fl=new T.Mesh(new T.CircleGeometry(4.2,64),new T.ShadowMaterial({opacity:.45}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl);
 var K=new T.Group();sc.add(K);
-var mCab=new T.MeshStandardMaterial({color:0x34302c,roughness:.55}),mDoor=new T.MeshStandardMaterial({color:0x3d3833,roughness:.45}),mGold=new T.MeshStandardMaterial({color:0xd4a74e,metalness:.9,roughness:.3}),mDark=new T.MeshStandardMaterial({color:0x111111,roughness:.25,metalness:.2}),mSteel=new T.MeshStandardMaterial({color:0xc9cdd1,metalness:1,roughness:.22});
+var mCab=new T.MeshStandardMaterial({color:0x15130f,roughness:.6}),mDoor=new T.MeshStandardMaterial({color:0x3a2618,roughness:.5}),mGold=new T.MeshStandardMaterial({color:0xd4a74e,metalness:.9,roughness:.3}),mDark=new T.MeshStandardMaterial({color:0x111111,roughness:.25,metalness:.2}),mSteel=new T.MeshStandardMaterial({color:0xc9cdd1,metalness:1,roughness:.22});
 var tx=tex(ST[0]),mStone=new T.MeshStandardMaterial({map:tx,roughness:.18,metalness:.04});
 function bx(w,h,d,m,x,y,z,cs){var o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=cs!==false;o.receiveShadow=true;K.add(o);return o}
 function stone(w,h,d,x,y,z){var g=new T.BoxGeometry(w,h,d),uv=g.attributes.uv;for(var i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(w,d)*.6,uv.getY(i)*Math.max(w,d)*.6);return bx(w,h,d,mStone,x,y,z)}
@@ -272,7 +272,7 @@ box.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;box.setPoi
 box.addEventListener('pointermove',function(e){if(!drag)return;vel=(e.clientX-lx)*.006;rot+=vel;lx=e.clientX});
 box.addEventListener('pointerup',function(){drag=false});box.addEventListener('pointercancel',function(){drag=false});
 var vis=true;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(box);
-function rs(){W=box.clientWidth;H=box.clientHeight;rd.setSize(W,H);cam.aspect=W/H;cam.fov=W<520?38:32;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+function rs(){W=box.clientWidth;H=box.clientHeight;rd.setSize(W,H);cam.aspect=W/H;cam.fov=W<520?36:30;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
 var pe=tg.querySelector('i');
 (function loop(now){requestAnimationFrame(loop);if(!vis)return;var dt=Math.min(.05,(now-last)/1000);last=now;
  if(!drag){if(now>hold)rot+=dt*.18;else{rot+=vel;vel*=.92}}
