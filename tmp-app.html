@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><script>window.__T=1;Storage.prototype.setItem=function(){};(function(){var f=window.fetch;window.fetch=function(u,o){if(o&&o.method&&o.method!=="GET"){console.log("BLOCK",o.method,u);return Promise.resolve(new Response("{}",{status:200,headers:{"Content-Type":"application/json"}}))}return f.apply(this,arguments)}})();</script>
+<head><script>window.__T=1;Storage.prototype.setItem=function(){};(function(){var f=window.fetch;window.fetch=function(u,o){if(o&&o.method&&o.method!=="GET"){return Promise.resolve(new Response("{}",{status:200,headers:{"Content-Type":"application/json"}}))}return f.apply(this,arguments)}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orçamento · Marmo3D</title>
@@ -719,10 +719,10 @@ function init(canvas){
  const rc=new T.Raycaster(),ndc=new T.Vector2(),pl=new T.Plane(new T.Vector3(0,1,0),0),hp=new T.Vector3();let ckDrag=null;
  const ray=e=>{const b=canvas.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);rc.setFromCamera(ndc,cam)};
  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);R.setRot(false);
-  if(!pts.size&&window._mvMove!=null&&R.mvMoveK){ray(e);pl.constant=0;if(rc.ray.intersectPlane(pl,hp)){const k=R.mvMoveK(hp.x,hp.z);if(k){ckDrag={id:e.pointerId,dx:0,dz:0,mod:k};canvas.style.cursor='grabbing';return}}}if(!pts.size&&R.onCk&&!window.PA_LOCK){ray(e);const h=rc.intersectObjects(R.grp.children,true)[0];if(h&&R.pickMod&&!h.object.userData.ck&&!h.object.userData.cb&&!h.object.userData.dg){const k=R.pickMod(h.point.x,h.point.z);if(!k)window._dsel=1;if(k){pl.constant=-h.point.y;ckDrag={id:e.pointerId,dx:0,dz:0,mod:k};canvas.style.cursor='grabbing';return}}
+  if(!pts.size&&window._mvMove!=null&&R.mvMoveK){ray(e);pl.constant=0;if(rc.ray.intersectPlane(pl,hp)){const k=R.mvMoveK(R.fx(hp.x),hp.z);if(k){ckDrag={id:e.pointerId,dx:0,dz:0,mod:k};canvas.style.cursor='grabbing';return}}}if(!pts.size&&R.onCk&&!window.PA_LOCK){ray(e);const h=rc.intersectObjects(R.grp.children,true)[0];if(h&&R.pickMod&&!h.object.userData.ck&&!h.object.userData.cb&&!h.object.userData.dg){const k=R.pickMod(R.fx(h.point.x),h.point.z);if(!k)window._dsel=1;if(k){pl.constant=-h.point.y;ckDrag={id:e.pointerId,dx:0,dz:0,mod:k};canvas.style.cursor='grabbing';return}}
   if(h&&(h.object.userData.ck||h.object.userData.cb||h.object.userData.dg)){pl.constant=-h.point.y;ckDrag={id:e.pointerId,dx:0,dz:0,cb:!h.object.userData.ck&&!h.object.userData.dg,dg:h.object.userData.dg};const c=new T.Vector3();new T.Box3().setFromObject(h.object).getCenter(c);ckDrag.dx=c.x-h.point.x;ckDrag.dz=c.z-h.point.z;canvas.style.cursor='grabbing';return}}
   pts.set(e.pointerId,[e.clientX,e.clientY])});
- canvas.addEventListener('pointermove',e=>{if(!ckDrag||ckDrag.id!==e.pointerId)return;ray(e);if(rc.ray.intersectPlane(pl,hp))(ckDrag.mod?(x,z)=>R.onMod(ckDrag.mod,x,z):ckDrag.dg?(x,z)=>R.onDg(ckDrag.dg,x,z):ckDrag.cb?R.onCb:R.onCk)(Math.round(hp.x+ckDrag.dx),Math.round(hp.z+ckDrag.dz))});
+ canvas.addEventListener('pointermove',e=>{if(!ckDrag||ckDrag.id!==e.pointerId)return;ray(e);if(rc.ray.intersectPlane(pl,hp))(ckDrag.mod?(x,z)=>R.onMod(ckDrag.mod,x,z):ckDrag.dg?(x,z)=>R.onDg(ckDrag.dg,x,z):ckDrag.cb?R.onCb:R.onCk)(Math.round(R.fx(hp.x+ckDrag.dx)),Math.round(hp.z+ckDrag.dz))});
  canvas.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
   if(pts.size===1){R.az-=(e.clientX-p[0])*.008;R.el=clamp(R.el+(e.clientY-p[1])*.006,.04,1.45);R.az=R.az}
   pts.set(e.pointerId,[e.clientX,e.clientY]);
@@ -734,7 +734,7 @@ function init(canvas){
  const loop=t=>{requestAnimationFrame(loop);if(R.busy)return;if(R.rot){R.az=false?Math.sin((t-R.t0)/5200)*R.lim*.8:R.az+.0035;R.dirty=true}if(!R.dirty)return;R.dirty=false;try{R.camPos();for(const w of (window._WS||[])){const n=w.userData.wn;if(n){const c=w.userData.c||[w.position.x,w.position.z];w.visible=(cam.position.x-c[0])*n[0]+(cam.position.z-c[1])*n[1]>-20}}rd.render(sc,cam);R.fails=0}catch(e){if(!R.fails)console.error(e);R.fails=(R.fails||0)+1;if(R.fails===30&&R.onLost)R.onLost()}};
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(R.onLost)R.onLost()});
  requestAnimationFrame(loop);
- R.show=(res,stone,opt)=>{const _r=show(R,res,stone,opt||{});try{window.__rotPost&&window.__rotPost(R)}catch(e){console.error(e)}return _r};
+ R.fx=x=>R.fl!=null?R.fl-x:x;R.show=(res,stone,opt)=>{try{R.grp.scale.x=1;R.grp.position.x=0;R.grp.updateMatrixWorld(true)}catch(e){}const _r=show(R,res,stone,opt||{});try{window.__rotPost&&window.__rotPost(R)}catch(e){console.error(e)}try{const g=R.grp,bb=res.box||[0,0,0,0,0,0],c2=2*(bb[0]+bb[3]/2);R.fl=res.flip?c2:null;g.scale.x=res.flip?-1:1;g.position.x=res.flip?c2:0;if(res.flip)R.cg.children.forEach(o=>{o.position.x=c2-o.position.x;if(!o.isSprite)o.scale.x*=-1});R.dirty=true}catch(e){console.error(e)}return _r};
  R.bgs=[['Fundo claro',0xd3d3d1,0xffffff,0xececea,1.25],['Fundo escuro',0x1e1e20,0x3a3a3c,0x2c2c2e,1.1],['Fundo grafite',0x55575a,0x7a7c80,0x6a6c70,1.2],['Fundo madeira',0x3b2c22,0x8a6a50,0x5a4636,1.15],['Fundo azul',0x1d3a5c,0x4f7aa6,0x2d5480,1.2],['Fundo verde',0x1f4a3a,0x5a8a74,0x2f6450,1.2],['Fundo vinho',0x4a1a24,0x8a4a56,0x6a2a36,1.2],['Fundo bege',0xc9b79a,0xe8dcc6,0xd8c8ac,1.2]];
  R.setBg=i=>{const b=R.bgs[i]||R.bgs[0];sc.background.setHex(b[1]);sc.fog.color.setHex(b[1]);R.dirty=true;return b[0]};
  R.setBgHex=hex=>{const c=new T.Color(hex);const f=c.clone().lerp(new T.Color(0xffffff),.35),w=c.clone().lerp(new T.Color(0xffffff),.15);sc.background.copy(c);sc.fog.color.copy(c);R.dirty=true};
@@ -1103,7 +1103,7 @@ new MutationObserver(ins).observe(document.body,{childList:true,subtree:true});s
 /* ===== cálculo ===== */
 const SV=Object.fromEntries(SERV.map(s=>[s[0],s]));
 const acabP=n=>{const x=cfg.acab.find(q=>q.n===n);return x?x.p:0};
-function calcProj(pj){if(pj.modelo==='banheiro'&&pj.p){const an=pj.bq||pj.qa||((+pj.p.saia>0)?'Acabamento 45º':'');pj.p.Bf=/45/.test(an)?'45':'reto';const aq=pj.pq||pj.qa||'';pj.p.Pf=/45/.test(aq)?'45':'reto'}const res=PAM.gen(pj.modelo,pj.p);res.allP=res.pieces.filter(p=>!p.hide).map(p=>p.nome);if(Array.isArray(pj.off)&&pj.off.length)res.pieces=res.pieces.filter(p=>!pj.off.includes(p.nome));const st=stoneOf(pj.pedra);const pcs=res.pieces.filter(p=>!p.hide);
+function calcProj(pj){if(pj.modelo==='banheiro'&&pj.p){const an=pj.bq||pj.qa||((+pj.p.saia>0)?'Acabamento 45º':'');pj.p.Bf=/45/.test(an)?'45':'reto';const aq=pj.pq||pj.qa||'';pj.p.Pf=/45/.test(aq)?'45':'reto'}const LD=pj.modelo==='L'&&pj.p.lado==='dir';const res=PAM.gen(pj.modelo,LD?Object.assign({},pj.p,Object.fromEntries(['pe','brac','esp','pl'].map(k=>[k,pj.p[k]==='esq'?'dir':pj.p[k]==='dir'?'esq':pj.p[k]]))):pj.p);if(LD){res.flip=1;res.pieces.forEach(q=>{q.nome=String(q.nome).replace('lado esq.','lado dir.')})}res.allP=res.pieces.filter(p=>!p.hide).map(p=>p.nome);if(Array.isArray(pj.off)&&pj.off.length)res.pieces=res.pieces.filter(p=>!pj.off.includes(p.nome));const st=stoneOf(pj.pedra);const pcs=res.pieces.filter(p=>!p.hide);
  const area=pcs.reduce((a,p)=>a+p.w*p.d,0)/1e4;const L=[];
  const add=(nome,q,u,src,v)=>{if(q>0.0001)L.push({nome,q,u,src,v,t:q*v})};
  const sv=k=>cfg.serv[k]!=null?cfg.serv[k]:SV[k][3];
@@ -1188,7 +1188,7 @@ function renderProj(){const pj=cur(),S=PAM.SCHEMA[pj.modelo],p=pj.p,c=C.ps[orc.c
   <div class="row"><span>Objetos</span></div><div class="tg">${[['fruteira','Fruteira'],['vaso','Vaso'],['tabua','Tábua'],['planta','Planta'],['quadro','Quadro'],['pendente','Pendentes'],['teto','Teto de madeira'],['arandela','Arandelas'],['prateleira','Prateleira'],['jardim','Jardim vertical'],['mesa','Mesa e cadeiras']].map(([k,l])=>`<button type="button" class="tgl${((pj.p.ob&&k in pj.p.ob)?pj.p.ob[k]:cena.obj[k])?' on':''}" data-ob="${k}"><i></i>${l}</button>`).join('')}</div></div>`;
  h+=`<div class="sec"><h3>Ambiente</h3><div class="models">${Object.entries(PAM.SCHEMA).map(([k,s])=>`<button type="button" class="md${k===pj.modelo?' on':''}" data-md="${k}"><svg viewBox="0 0 44 34" fill="currentColor">${ICON[k]}</svg>${s.nome}</button>`).join('')}</div>
   <label class="f" style="margin-top:10px">Nome do projeto<input class="txt" data-nome value="${esc(pj.nome)}" maxlength="40"></label></div>`;
- if(S.f.length)h+=`<div class="sec"><h3>Medidas</h3><div class="fg">${S.f.map(f=>fld(f.k,f.l,p[f.k],f.t==='n'?'un':'cm',f.k==='esp'?.5:1)).join('')}</div></div>`;
+ if(S.f.length)h+=`<div class="sec"><h3>Medidas</h3>${pj.modelo==='L'?`<div class="row" style="margin-bottom:10px"><span>Lado do L</span>${seg('lado',p.lado==='dir'?'dir':'esq',[['esq','⬅ Esquerda'],['dir','Direita ➡']])}</div>`:''}<div class="fg">${S.f.map(f=>fld(f.k,pj.modelo==='L'&&f.k==='B'?(p.lado==='dir'?'Lado direito':'Lado esquerdo'):f.l,p[f.k],f.t==='n'?'un':'cm',f.k==='esp'?.5:1)).join('')}</div></div>`;
  if(pj.modelo==='avulso'){h+=`<div class="sec"><h3>Peças <span>cm</span></h3><div class="av"><span class="hd2">Nome</span><span class="hd2">Comp.</span><span class="hd2">Larg.</span><span class="hd2">Qtd</span><span class="hd2">Polir</span><span></span></div>`+
   p.itens.map((it,i)=>`<div class="av" data-av="${i}"><input data-a="nome" value="${esc(it.nome)}"><input data-a="c" type="number" inputmode="decimal" value="${it.c}"><input data-a="l" type="number" inputmode="decimal" value="${it.l}"><input data-a="q" type="number" inputmode="numeric" value="${it.q}"><button type="button" class="xb" data-a="ml" aria-pressed="${it.ml}">${it.ml?'✓':'–'}</button><button type="button" class="xb" data-avx="${i}" aria-label="Remover">×</button></div>`).join('')+
   `<button type="button" class="add" id="bAddAv">+ Adicionar peça</button></div>`}
@@ -2433,7 +2433,7 @@ set();document.addEventListener('DOMContentLoaded',set);[300,1000,1400,3000,6000
 })();
 </script><script id="m3comu">(function(){
 var L='https://chat.whatsapp.com/FKul5hxenxCDY28r2MozvS';
-if(/^\/o\//.test(location.pathname))return;
+if(/^\/o\//.test(location.pathname)||/^#ap=/.test(location.hash))return;
 var IC='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.9-.4 5.5 1 5.5 4.3"/></svg>';
 function go(){try{localStorage.setItem('m3comu','x')}catch(e){}window.open(L,'_blank','noopener')}
 function rail(){var a=document.getElementById('bAjuda');if(!a||document.getElementById('bComu'))return!!document.getElementById('bComu');if(!a.querySelector('.hl'))return false;
