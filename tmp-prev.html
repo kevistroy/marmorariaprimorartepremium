@@ -227,17 +227,17 @@ function tex(s){var S=1024,c=document.createElement('canvas');c.width=c.height=S
 var W=box.clientWidth,H=box.clientHeight;
 var rd;try{rd=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
 rd.setPixelRatio(Math.min(devicePixelRatio,1.75));rd.setSize(W,H);rd.outputEncoding=T.sRGBEncoding;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.05;rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;box.appendChild(rd.domElement);
-var sc=new T.Scene(),cam=new T.PerspectiveCamera(32,W/H,.1,50);cam.position.set(4.1,3.1,4.7);cam.lookAt(-.05,.62,0);
+var sc=new T.Scene(),cam=new T.PerspectiveCamera(32,W/H,.1,50);cam.position.set(4.1,3.1,4.7);cam.lookAt(-.05,.8,0);
 sc.add(new T.HemisphereLight(0xfff3df,0x1b1610,.75));
 var key=new T.DirectionalLight(0xfff1dc,1.25);key.position.set(3.5,7,4.5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;var sc2=key.shadow.camera;sc2.left=-4;sc2.right=4;sc2.top=4;sc2.bottom=-4;sc.add(key);
 var rim=new T.DirectionalLight(0xe2b45a,.9);rim.position.set(-5,2.5,-4);sc.add(rim);
 var fl=new T.Mesh(new T.CircleGeometry(4.2,64),new T.ShadowMaterial({opacity:.45}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl);
 var K=new T.Group();sc.add(K);
-var mCab=new T.MeshStandardMaterial({color:0x15130f,roughness:.6}),mDoor=new T.MeshStandardMaterial({color:0x3a2618,roughness:.5}),mGold=new T.MeshStandardMaterial({color:0xd4a74e,metalness:.9,roughness:.3}),mDark=new T.MeshStandardMaterial({color:0x111111,roughness:.25,metalness:.2}),mSteel=new T.MeshStandardMaterial({color:0xc9cdd1,metalness:1,roughness:.22});
+var mCab=new T.MeshStandardMaterial({color:0x15130f,roughness:.6}),mDoor=new T.MeshStandardMaterial({color:0x2a1b12,roughness:.5}),mGold=new T.MeshStandardMaterial({color:0xd4a74e,metalness:.9,roughness:.3}),mDark=new T.MeshStandardMaterial({color:0x111111,roughness:.25,metalness:.2}),mSteel=new T.MeshStandardMaterial({color:0xc9cdd1,metalness:1,roughness:.22});
 var tx=tex(ST[0]),mStone=new T.MeshStandardMaterial({map:tx,roughness:.18,metalness:.04});
 function bx(w,h,d,m,x,y,z,cs){var o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=cs!==false;o.receiveShadow=true;K.add(o);return o}
 function stone(w,h,d,x,y,z){var g=new T.BoxGeometry(w,h,d),uv=g.attributes.uv;for(var i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(w,d)*.6,uv.getY(i)*Math.max(w,d)*.6);return bx(w,h,d,mStone,x,y,z)}
-var A=2.7,B=1.7,D=.62,Hc=.86;
+var A=2.45,B=1.6,D=.62,Hc=.86;
 // corrida A (ao longo de x) e B (ao longo de z, lado esquerdo)
 bx(A,Hc-.1,D-.04,mCab,0,(Hc-.1)/2+.1,-.02);bx(A,.1,D-.1,mDark,0,.05,-.05);
 bx(D-.04,Hc-.1,B-D,mCab,-A/2+D/2-.02,(Hc-.1)/2+.1,(B-D)/2+D/2);
@@ -256,7 +256,7 @@ bx(.6,.008,.48,mDark,-.55,Hc+.034,.0,false);
 // enfeite: vaso
 var vs=new T.Mesh(new T.CylinderGeometry(.07,.05,.22,24),new T.MeshStandardMaterial({color:0xe9e3d8,roughness:.6}));vs.position.set(-A/2+.32,Hc+.14,(B-D)/2+.5);vs.castShadow=true;K.add(vs);
 var lf=new T.Mesh(new T.SphereGeometry(.13,16,12),new T.MeshStandardMaterial({color:0x5f7a4a,roughness:.8}));lf.position.set(-A/2+.32,Hc+.33,(B-D)/2+.5);lf.castShadow=true;K.add(lf);
-K.position.set(.25,0,-.35);
+K.position.set(.3,0,-.3);
 // UI
 var ui=document.getElementById('fx3dUi'),tg=document.getElementById('fx3dTag');
 function money(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})}
