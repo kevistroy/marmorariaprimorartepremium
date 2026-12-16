@@ -1,0 +1,72 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marmo3D · Assinar</title><meta name="theme-color" content="#0a0a09">
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1724657019047049');fbq('track','PageView');</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a09;color:#eee;font:15px/1.5 Poppins,system-ui,-apple-system,Segoe UI,sans-serif}
+.w{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}.lg{width:40px;height:40px;border-radius:9px;background:#D4A017;color:#141414;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px}
+.top b{font-size:18px;display:block}.top small{color:#999}.sec{margin-left:auto;color:#999;font-size:12px}
+.card{background:#141414;border:1px solid #262626;border-radius:14px;padding:20px;margin-bottom:14px}
+h3{margin:0 0 12px;font-size:15px;color:#D4A017;font-weight:600}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pl button{all:unset;cursor:pointer;border:1px solid #333;background:#1a1a1a;border-radius:10px;padding:10px}
+.pl button.on{border:2px solid #D4A017;background:#221d0c}.pl small{display:block;color:#aaa;font-size:12px}.pl b{font-size:18px}.pl button.on b{color:#D4A017}.pl i{font-style:normal;font-size:11px;color:#888}
+label{display:block;color:#aaa;font-size:12px;margin:10px 0 4px}
+input{width:100%;background:#1e1e1e;border:1px solid #333;border-radius:9px;padding:11px 12px;color:#eee;font:inherit}input:focus{outline:none;border-color:#D4A017}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.tb button{all:unset;cursor:pointer;text-align:center;padding:11px;border-radius:9px;border:1px solid #333;background:#1a1a1a;font-weight:600}.tb button.on{border-color:#D4A017;color:#D4A017;background:#221d0c}
+.bump{display:flex;gap:10px;align-items:flex-start;border:1px dashed #D4A017;border-radius:10px;padding:12px;cursor:pointer}.bump input{width:auto;margin-top:4px}
+.av{background:#2a2410;border:1px solid #D4A017;border-radius:10px;padding:12px;color:#f0d78a;font-size:14px;margin:14px 0}
+.go{width:100%;border:0;background:#D4A017;color:#141414;padding:15px;border-radius:10px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}.go:disabled{opacity:.6}
+.err{color:#ff7b6b;font-size:14px;min-height:20px;margin:8px 0 0}.ft{color:#777;font-size:12px;text-align:center;margin-top:12px}
+.ok{text-align:center;padding:30px 10px}.ok b{font-size:22px;color:#D4A017;display:block;margin-bottom:8px}
+@media(max-width:480px){.pl{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+</style></head><body><div class="w" id="app">
+<div class="top"><div class="lg">M</div><div><b>Marmo3D</b><small>Comece seu teste grátis de 1 dia</small></div><div class="sec">🔒 Pagamento seguro</div></div>
+<form id="f" novalidate>
+<div class="card"><h3>1. Escolha o plano</h3><div class="pl" id="pl"></div>
+<div id="bw" style="margin-top:12px"><label class="bump"><input type="checkbox" id="gestao"><span><b style="color:#D4A017">+ Sistema de Gestão por R$ 47/mês</b><br><small style="color:#aaa">Financeiro e produção integrados ao Marmo3D. Também com 1 dia grátis.</small></span></label></div></div>
+<div class="card"><h3>2. Seus dados</h3>
+<label>Nome da marmoraria</label><input name="empresa" required autocomplete="organization">
+<div class="g2"><div><label>CPF ou CNPJ</label><input name="doc" inputmode="numeric" required></div><div><label>WhatsApp</label><input name="whats" inputmode="tel" placeholder="(12) 99999-0000" required></div></div>
+<label>E-mail (vira seu login)</label><input name="email" type="email" required autocomplete="email">
+<label>Crie uma senha</label><input name="senha" type="password" minlength="6" required autocomplete="new-password" placeholder="6 caracteres ou mais"></div>
+<div class="card"><h3>3. Pagamento</h3><div class="tb"><button type="button" data-pg="pix" class="on">⚡ Pix (sem cartão)</button><button type="button" data-pg="card">💳 Cartão</button></div>
+<div id="cc" hidden><label>Número do cartão</label><input name="num" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+<label>Nome impresso no cartão</label><input name="nome" autocomplete="cc-name">
+<div class="g3"><div><label>Validade</label><input name="val" inputmode="numeric" placeholder="MM/AA" autocomplete="cc-exp"></div><div><label>CVV</label><input name="cvv" inputmode="numeric" autocomplete="cc-csc"></div><div><label>CEP</label><input name="cep" inputmode="numeric" autocomplete="postal-code"></div></div>
+<label>Número do endereço</label><input name="numero" placeholder="123"></div>
+<div id="px"><p style="color:#ccc;margin:8px 0 0">Sem cartão. Amanhã você recebe o Pix por e-mail para pagar. Todo mês chega um Pix novo. Se não pagar, o acesso pausa até o pagamento.</p></div>
+<div class="av" id="av"></div>
+<button class="go" id="go">Começar teste grátis</button><p class="err" id="er"></p>
+<div class="ft">Processado com segurança pelo Asaas · Cancele quando quiser</div></div>
+</form></div>
+<script>
+const P={individual:['Básico',39,'Só o 3D'],equipe:['Profissional',97,'3D + orçamento'],empresa:['Empresa',147,'Tudo + gestão']};
+const q=new URLSearchParams(location.search);const PM={basico:'individual','básico':'individual',profissional:'equipe',empresa:'empresa'};const qp=q.get('p')||PM[(q.get('plano')||'').toLowerCase()]||q.get('plano');let plano=P[qp]?qp:'equipe',pg=q.get('pg')==='card'?'card':'pix';const ciclo=q.get('c')==='anual'?'anual':'mensal';
+const f=document.getElementById('f'),$=id=>document.getElementById(id);
+if(q.get('e'))f.email.value=q.get('e');if(q.get('n'))f.empresa.value=q.get('n');if(q.get('w'))f.whats.value=q.get('w');if(q.get('g')==='1')$('gestao').checked=true;
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const dt=new Date(Date.now()+1*864e5).toLocaleDateString('pt-BR');
+function r(){$('pl').innerHTML=Object.entries(P).map(([k,p])=>`<button type="button" data-k="${k}" class="${k===plano?'on':''}"><small>${p[0]}</small><b>${brl(ciclo==='anual'?p[1]*10:p[1])}</b><i>/${ciclo==='anual'?'ano':'mês'}</i><small>${p[2]}</small></button>`).join('');
+ $('pl').querySelectorAll('button').forEach(b=>b.onclick=()=>{plano=b.dataset.k;r()});
+ $('bw').hidden=plano==='empresa';let t=P[plano][1]+(plano!=='empresa'&&$('gestao').checked?47:0);if(ciclo==='anual')t*=10;
+ $('av').innerHTML=`🎁 Hoje: <b>R$ 0,00</b>. Primeira cobrança de <b>${brl(t)}</b> só em <b>${dt}</b>${pg==='pix'?' (via Pix)':''}. Cancele quando quiser.`;
+ document.querySelectorAll('[data-pg]').forEach(b=>b.classList.toggle('on',b.dataset.pg===pg));$('cc').hidden=pg==='pix';$('px').hidden=pg!=='pix'}
+document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{pg=b.dataset.pg;r()});$('gestao').onchange=r;
+f.num.oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,19).replace(/(\d{4})(?=\d)/g,'$1 ')};
+f.val.oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=v.length>2?v.slice(0,2)+'/'+v.slice(2):v};
+f.onsubmit=async e=>{e.preventDefault();const er=$('er'),go=$('go');er.textContent='';
+ const req=['empresa','doc','whats','email','senha'].concat(pg==='card'?['num','nome','val','cvv','cep','numero']:[]);
+ for(const n of req)if(!f[n].value.trim()){er.textContent='Preencha todos os campos.';f[n].focus();return}
+ if(f.senha.value.length<6){er.textContent='A senha precisa ter 6 caracteres ou mais.';f.senha.focus();return}
+ go.disabled=true;go.textContent='Criando sua conta…';
+ let dev;try{dev=localStorage.getItem('m3dDev')||Math.random().toString(36).slice(2);localStorage.setItem('m3dDev',dev)}catch(x){dev=Math.random().toString(36).slice(2)}
+ const [mes,ano]=f.val.value.split('/');
+ try{const res=await fetch('/api/asaas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plano,ciclo,pg,gestao:$('gestao').checked,empresa:f.empresa.value,doc:f.doc.value,whats:f.whats.value,email:f.email.value,senha:f.senha.value,device:{id:dev,tipo:/Mobi|Android/i.test(navigator.userAgent)?'mobile':'desktop'},card:pg==='card'?{num:f.num.value,nome:f.nome.value,mes,ano,cvv:f.cvv.value,cep:f.cep.value,numero:f.numero.value}:null})});
+  const d=await res.json();if(!res.ok)throw new Error(d.error||'Erro');
+  try{fbq('track','CompleteRegistration');fbq('track','StartTrial',{currency:'BRL',value:0})}catch(x){}
+  const pc=d.primeiraCobranca.split('-').reverse().join('/');
+  $('app').innerHTML=`<div class="top"><div class="lg">M</div><div><b>Marmo3D</b></div></div><div class="card ok"><b>Conta criada! 🎉</b><p>Seu teste grátis vai até <b>${pc}</b>.${pg==='pix'?' Nesse dia chega o Pix no seu e-mail.':' Nesse dia acontece a primeira cobrança no cartão.'}</p><p>Entre com <b>${f.email.value.replace(/[<>&]/g,'')}</b> e a senha que você criou.</p><a href="/" class="go" style="display:block;text-decoration:none;margin-top:16px">Entrar no Marmo3D</a></div>`;
+ }catch(x){er.textContent=x.message;go.disabled=false;go.textContent='Começar teste grátis'}};
+r();
+</script></body></html>
